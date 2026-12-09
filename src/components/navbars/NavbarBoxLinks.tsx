@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import HydraArrowPill from "@/components/kit/HydraArrowPill";
@@ -70,18 +71,27 @@ const NavbarBoxLinks = ({
       >
         <div className="mx-auto flex w-[var(--container)] items-start justify-between gap-[1rem]">
           <div className="flex min-w-0 flex-1 items-center justify-between gap-[2rem] rounded-[0.5rem] bg-[#E8E2D9] border border-[#CFC6BA] p-[1rem] text-[#2E2A26] lg:flex-none lg:justify-start lg:py-[1.25rem]">
-            <a href="#" className="flex min-w-0 shrink-0 items-center text-[#2E2A26]">
+            <Link to="/" className="flex min-w-0 shrink-0 items-center text-[#2E2A26]">
               {logo}
-            </a>
+            </Link>
             {navItems.length > 0 && (
               <ul className="hidden items-center gap-[1.75rem] lg:flex">
-                {navItems.map((item, i) => (
-                  <li key={`${i}-${item.href}`}>
-                    <a href={item.href} className="btn-link whitespace-nowrap pb-[0.2rem] font-normal text-[#2E2A26] hover:text-[#7A5C43]">
-                      {item.name}
-                    </a>
-                  </li>
-                ))}
+                {navItems.map((item, i) => {
+                  const isInternal = item.href.startsWith("/") && !item.href.startsWith("/#");
+                  return (
+                    <li key={`${i}-${item.href}`}>
+                      {isInternal ? (
+                        <Link to={item.href} className="btn-link whitespace-nowrap pb-[0.2rem] font-normal text-[#2E2A26] hover:text-[#7A5C43]">
+                          {item.name}
+                        </Link>
+                      ) : (
+                        <a href={item.href} className="btn-link whitespace-nowrap pb-[0.2rem] font-normal text-[#2E2A26] hover:text-[#7A5C43]">
+                          {item.name}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             )}
             <button
@@ -123,29 +133,48 @@ const NavbarBoxLinks = ({
             </div>
 
             <div className="relative mx-auto mt-[var(--gutter)] flex w-[var(--container)] items-center justify-between gap-[1rem] rounded-[0.5rem] bg-[#E8E2D9] border border-[#CFC6BA] p-[1rem] text-[#2E2A26]">
-              <a href="#" onClick={() => setOpen(false)} className="flex min-w-0 shrink-0 items-center text-[#2E2A26]">
+              <Link to="/" onClick={() => setOpen(false)} className="flex min-w-0 shrink-0 items-center text-[#2E2A26]">
                 {logo}
-              </a>
+              </Link>
               <button type="button" onClick={() => setOpen(false)} className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-none text-[#2E2A26]">
                 {closeText}
               </button>
             </div>
 
             <ul className="relative mx-auto mt-[3rem] flex w-[var(--container)] flex-col gap-[0.5rem]">
-              {navItems.map((item, i) => (
-                <li key={`${i}-${item.href}`} className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-                  <motion.a
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.3 + i * 0.05 }}
-                    className="block font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] leading-[1.1] tracking-[var(--heading-tracking)] [overflow-wrap:anywhere]"
-                  >
-                    {item.name}
-                  </motion.a>
-                </li>
-              ))}
+              {navItems.map((item, i) => {
+                const isInternal = item.href.startsWith("/") && !item.href.startsWith("/#");
+                return (
+                  <li key={`${i}-${item.href}`} className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
+                    {isInternal ? (
+                      <motion.div
+                        initial={reduce ? false : { y: "110%" }}
+                        animate={{ y: "0%" }}
+                        transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.3 + i * 0.05 }}
+                      >
+                        <Link
+                          to={item.href}
+                          onClick={() => setOpen(false)}
+                          className="block font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] leading-[1.1] tracking-[var(--heading-tracking)] [overflow-wrap:anywhere]"
+                        >
+                          {item.name}
+                        </Link>
+                      </motion.div>
+                    ) : (
+                      <motion.a
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        initial={reduce ? false : { y: "110%" }}
+                        animate={{ y: "0%" }}
+                        transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.3 + i * 0.05 }}
+                        className="block font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] leading-[1.1] tracking-[var(--heading-tracking)] [overflow-wrap:anywhere]"
+                      >
+                        {item.name}
+                      </motion.a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
 
             {primaryButton && (

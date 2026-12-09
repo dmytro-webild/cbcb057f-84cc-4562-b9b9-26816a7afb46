@@ -18,7 +18,7 @@ export default function HomePage() {
           description="Ihr Fachbetrieb für Naturstein, große Fliesen und Terrassenbeläge in Woringen. Wir beraten Sie persönlich."
           primaryButton={{
             text: "Projekt anfragen",
-            href: "#contact"
+            href: "tel:+4983319632757"
           }}
           imageSrc="https://img.b2bpic.net/free-photo/cobble-stone-road-background_1252-1005.jpg"
           imageAlt="stone paving detail"
@@ -41,7 +41,7 @@ export default function HomePage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/natural-sandstone-paving-slabs-selective-focus-natural-natural-stone-interior-renovation-arrangement-sidewalks-roads_166373-1949.jpg",
               imageAlt: "Natural sandstone paving slabs, selective focus. Natural natural stone for interior and renovation. Arrangement of sidewalks and roads",
-              href: "#contact"
+              href: "tel:+4983319632757"
             },
             {
               title: "Großformat Fliesen",
@@ -65,7 +65,7 @@ export default function HomePage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-minimal-bicycle-outdoor_23-2151877881.jpg",
               imageAlt: "Close up on minimal bicycle outdoor",
-              href: "#contact"
+              href: "tel:+4983319632757"
             },
             {
               title: "Fliesen & Bäder",
@@ -77,7 +77,7 @@ export default function HomePage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/bangkok-thailand-august-12-2016-beautiful-luxury-bathroom_1203-2726.jpg",
               imageAlt: "BANGKOK, THAILAND - AUGUST 12 2016: Beautiful luxury bathroom in",
-              href: "#contact"
+              href: "tel:+4983319632757"
             }
           ]}
         />
@@ -89,7 +89,7 @@ export default function HomePage() {
           title="Großformatige Fliesen verleihen Ihren Räumen eine ruhige Atmosphäre mit minimalem Fugenbild für ein modernes Raumgefühl."
           button={{
             text: "Projekt anfragen",
-            href: "#contact"
+            href: "tel:+4983319632757"
           }}
           imageSrc="https://img.b2bpic.net/free-photo/stone-floor-texture_1194-9031.jpg"
           imageAlt="stone floor texture"

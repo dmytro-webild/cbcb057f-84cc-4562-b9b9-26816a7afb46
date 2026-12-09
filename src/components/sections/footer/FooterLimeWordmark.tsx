@@ -22,23 +22,23 @@ const defaultColumns: FooterColumn[] = [
   {
     title: "Navigation",
     links: [
-      { text: "Startseite", href: "/#hero" },
+      { text: "Startseite", href: "/" },
       { text: "Natursteine", href: "/#services" },
       { text: "Großformatfliesen", href: "/#about" },
       { text: "Terrassenbeläge", href: "/#services" },
       { text: "Fliesen", href: "/#services" },
-      { text: "Team & Karriere", href: "/#contact" },
-      { text: "Kontakt", href: "/#contact" },
+      { text: "Team & Karriere", href: "/team-karriere" },
+      { text: "Kontakt", href: "/team-karriere" },
     ],
   },
   {
     title: "Kontakt",
     links: [
-      { text: "Zeller Straße 43a, 87789 Woringen", href: "/#contact" },
+      { text: "Zeller Straße 43a, 87789 Woringen", href: "/team-karriere" },
       { text: "Telefon: 08331 9632757", href: "tel:+4983319632757" },
       { text: "Mobil: 0177 3290427", href: "tel:01773290427" },
       { text: "info@natursteine-knauer.de", href: "mailto:info@natursteine-knauer.de" },
-      { text: "Bürozeiten: Mo–Do 8:30–12:30 Uhr", href: "/#contact" },
+      { text: "Bürozeiten: Mo–Do 8:30–12:30 Uhr", href: "/team-karriere" },
     ],
   },
   {

@@ -22,8 +22,8 @@ export default function Layout() {
               href: "/#services"
             },
             {
-              name: "Karriere",
-              href: "/#contact"
+              name: "Team & Karriere",
+              href: "/team-karriere"
             },
             {
               name: "Bewertungen",
@@ -32,7 +32,7 @@ export default function Layout() {
           ]}
           primaryButton={{
             text: "Projekt anfragen",
-            href: "/#contact"
+            href: "tel:+4983319632757"
           }}
           introDelay={1.7}
         />
@@ -53,7 +53,7 @@ export default function Layout() {
               links: [
                 {
                   text: "Startseite",
-                  href: "/#hero"
+                  href: "/"
                 },
                 {
                   text: "Natursteine",
@@ -73,11 +73,11 @@ export default function Layout() {
                 },
                 {
                   text: "Team & Karriere",
-                  href: "/#contact"
+                  href: "/team-karriere"
                 },
                 {
                   text: "Kontakt",
-                  href: "/#contact"
+                  href: "/team-karriere"
                 }
               ]
             },
@@ -86,7 +86,7 @@ export default function Layout() {
               links: [
                 {
                   text: "Zeller Straße 43a, 87789 Woringen",
-                  href: "/#contact"
+                  href: "/team-karriere"
                 },
                 {
                   text: "Telefon: 08331 9632757",
@@ -102,7 +102,7 @@ export default function Layout() {
                 },
                 {
                   text: "Bürozeiten: Mo–Do 8:30–12:30 Uhr",
-                  href: "/#contact"
+                  href: "/team-karriere"
                 }
               ]
             },

@@ -127,6 +127,7 @@ const ContactColumnWindow = ({
                 className="w-full min-w-0 rounded-md border border-[#CFC6BA] bg-white px-4 py-2.5 text-[length:var(--text-body)] text-[#2E2A26] outline-none transition-colors focus:border-[#7A5C43] focus:ring-1 focus:ring-[#7A5C43]"
               >
                 <option value="" disabled>Bitte wählen</option>
+                <option value="Fliesenleger / Geselle">Fliesenleger / Geselle</option>
                 <option value="Ausbildung">Ausbildung</option>
                 <option value="Quereinstieg">Quereinstieg</option>
                 <option value="Initiativbewerbung">Initiativbewerbung</option>
