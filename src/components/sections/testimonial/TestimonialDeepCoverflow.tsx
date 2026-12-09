@@ -36,7 +36,7 @@ const Arrow = ({ dir, onClick, label }: { dir: -1 | 1; onClick: () => void; labe
     type="button"
     aria-label={label}
     onClick={onClick}
-    className="flex size-[3rem] shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground ring-1 ring-transparent transition-[background-color,color,box-shadow] duration-300 hover:bg-deep hover:text-accent hover:ring-accent focus-visible:bg-deep focus-visible:text-accent focus-visible:ring-accent focus-visible:outline-none"
+    className="flex size-[3rem] shrink-0 items-center justify-center rounded-full bg-[#7A5C43] text-white transition-colors duration-300 hover:bg-[#5E4532] focus-visible:bg-[#5E4532] focus-visible:outline-none"
   >
     <svg viewBox="0 0 16 16" aria-hidden="true" className={cn("size-[1rem]", dir < 0 && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 8h10M9 4l4 4-4 4" />
@@ -99,28 +99,20 @@ const TestimonialDeepCoverflow = ({
     <section
       data-tone="deep"
       aria-label={ariaLabel ?? title ?? "Testimonials"}
-      className={cn("relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground", className)}
+      className={cn("relative overflow-x-clip bg-[#2E2A26] py-[var(--section-space)] text-[#F5F3EF]", className)}
     >
       <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-[clamp(0.75rem,1.4vw,1.25rem)] text-center">
         <div className="flex w-full min-w-0 flex-col items-center gap-[clamp(0.75rem,1.4vw,1.25rem)]">
           {label && (
-            <motion.div
-              initial={reduce ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 4 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: kit.fast, ease: kit.easeInOut }}
-              className="origin-center bg-accent px-[0.5rem] py-[0.25rem] text-accent-foreground"
+              transition={{ duration: kit.fast }}
+              className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-semibold uppercase tracking-wider text-[#E8E2D9]"
             >
-              <motion.p
-                initial={reduce ? false : { opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: kit.fast, delay: kit.fast }}
-                className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase"
-              >
-                {label}
-              </motion.p>
-            </motion.div>
+              {label}
+            </motion.p>
           )}
           {title && (
             <MaskedLineReveal
@@ -129,7 +121,7 @@ const TestimonialDeepCoverflow = ({
               stagger={0.06}
               duration={kit.base}
               ease={kit.ease}
-              className="mx-auto max-w-[14em] text-balance text-[length:var(--text-h2)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+              className="mx-auto max-w-[14em] text-balance text-[length:var(--text-h2)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-[#F5F3EF] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
             />
           )}
         </div>
@@ -139,7 +131,7 @@ const TestimonialDeepCoverflow = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-            className="mx-auto max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
+            className="mx-auto max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-[#E8E2D9]"
           >
             {description}
           </motion.p>
@@ -153,7 +145,7 @@ const TestimonialDeepCoverflow = ({
         className="mx-auto mt-[clamp(1.5rem,3vw,3rem)] w-[var(--container)] cursor-grab touch-pan-y select-none active:cursor-grabbing"
       >
         {reduce ? (
-          <div className="mx-auto aspect-[3/4] h-[clamp(14rem,40vw,26rem)] overflow-hidden rounded-[var(--radius-card)] bg-card">
+          <div className="mx-auto aspect-[3/4] h-[clamp(14rem,40vw,26rem)] overflow-hidden rounded-[var(--radius-card)] bg-[#3D3833]">
             <Media src={current.imageSrc} alt={current.imageAlt ?? current.name} draggable={false} loading="lazy" decoding="async" className="size-full object-cover" />
           </div>
         ) : (
@@ -165,7 +157,7 @@ const TestimonialDeepCoverflow = ({
             flowLoop={loop}
             className="h-[clamp(14rem,40vw,26rem)]"
             stageClassName="aspect-[3/4] h-full"
-            cardClassName="rounded-[var(--radius-card)] bg-card"
+            cardClassName="rounded-[var(--radius-card)] bg-[#3D3833]"
             imageFrameClassName="rounded-none"
           />
         )}
@@ -173,16 +165,16 @@ const TestimonialDeepCoverflow = ({
 
       <div className="mx-auto mt-[clamp(1.5rem,3vw,2.5rem)] flex w-[var(--container)] flex-col gap-[clamp(1.25rem,2.4vw,2rem)] lg:flex-row lg:items-start lg:justify-center">
         <div className="flex min-w-0 items-start gap-[clamp(1rem,2.4vw,2rem)] lg:max-w-[44rem] lg:flex-1">
-          <motion.div style={reduce ? undefined : { rotate: turn }} className="shrink-0">
+          <motion.div style={reduce ? undefined : { rotate: turn }} className="shrink-0 text-[#7A5C43]">
             <HydraGlyph variant="ring" className="size-[2.75rem] lg:size-[3.5rem]" />
           </motion.div>
           <div aria-live="polite" className="grid min-w-0 flex-1">
             {list.map((item, i) => (
               <div key={i} aria-hidden="true" className="invisible col-start-1 row-start-1 flex flex-col gap-[1rem]">
-                <p className="text-balance text-[length:var(--text-body-lg)] leading-[1.35] tracking-[-0.02em] [font-family:var(--font-heading)] [overflow-wrap:anywhere]">{`“${item.quote}”`}</p>
+                <p className="text-balance text-[length:var(--text-body-lg)] leading-[1.35] tracking-[-0.02em] text-[#F5F3EF] [font-family:var(--font-heading)] [overflow-wrap:anywhere]">{`“${item.quote}”`}</p>
                 <div className="flex flex-col gap-[0.375rem]">
-                  <p className="text-[length:var(--text-body)] font-medium leading-[1.3]">{item.name}</p>
-                  {item.role && <p className="text-[length:var(--text-small)] leading-[1.4]">{item.role}</p>}
+                  <p className="text-[length:var(--text-body)] font-medium leading-[1.3] text-[#F5F3EF]">{item.name}</p>
+                  {item.role && <p className="text-[length:var(--text-small)] leading-[1.4] text-[#E8E2D9]">{item.role}</p>}
                 </div>
               </div>
             ))}
@@ -195,7 +187,7 @@ const TestimonialDeepCoverflow = ({
                       shown: { y: 0, transition: { duration: reduce ? 0 : kit.base, ease: kit.ease } },
                       gone: { y: reduce ? 0 : "-110%", transition: { duration: reduce ? 0 : kit.fast, ease: kit.easeInOut } },
                     }}
-                    className="text-balance text-[length:var(--text-body-lg)] leading-[1.35] tracking-[-0.02em] [font-family:var(--font-heading)] [overflow-wrap:anywhere]"
+                    className="text-balance text-[length:var(--text-body-lg)] leading-[1.35] tracking-[-0.02em] text-[#F5F3EF] [font-family:var(--font-heading)] [overflow-wrap:anywhere]"
                   >
                     <p>{`“${current.quote}”`}</p>
                   </motion.blockquote>
@@ -209,8 +201,8 @@ const TestimonialDeepCoverflow = ({
                     }}
                     className="flex flex-col gap-[0.375rem]"
                   >
-                    <p className="text-[length:var(--text-body)] font-medium leading-[1.3]">{current.name}</p>
-                    {current.role && <p className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">{current.role}</p>}
+                    <p className="text-[length:var(--text-body)] font-medium leading-[1.3] text-[#F5F3EF]">{current.name}</p>
+                    {current.role && <p className="text-[length:var(--text-small)] leading-[1.4] text-[#E8E2D9]">{current.role}</p>}
                   </motion.figcaption>
                 </div>
               </motion.figure>
@@ -221,7 +213,7 @@ const TestimonialDeepCoverflow = ({
           <div className="flex shrink-0 items-center gap-[0.5rem] pl-[calc(2.75rem+clamp(1rem,2.4vw,2rem))] lg:pl-0">
             <Arrow dir={-1} label="Previous testimonial" onClick={() => go(-1)} />
             <Arrow dir={1} label="Next testimonial" onClick={() => go(1)} />
-            <p aria-hidden="true" className="ml-[0.75rem] whitespace-nowrap text-[length:var(--text-small)] tabular-nums text-muted-foreground">{`${shown + 1} / ${count}`}</p>
+            <p aria-hidden="true" className="ml-[0.75rem] whitespace-nowrap text-[length:var(--text-small)] tabular-nums text-[#E8E2D9]">{`${shown + 1} / ${count}`}</p>
           </div>
         )}
       </div>

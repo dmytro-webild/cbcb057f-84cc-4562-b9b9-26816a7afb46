@@ -69,15 +69,15 @@ const NavbarBoxLinks = ({
         className="fixed inset-x-0 top-[var(--gutter)] z-50"
       >
         <div className="mx-auto flex w-[var(--container)] items-start justify-between gap-[1rem]">
-          <div className="flex min-w-0 flex-1 items-center justify-between gap-[2rem] rounded-[0.5rem] bg-card p-[1rem] text-card-foreground lg:flex-none lg:justify-start lg:py-[1.25rem]">
-            <a href="#" className="flex min-w-0 shrink-0 items-center">
+          <div className="flex min-w-0 flex-1 items-center justify-between gap-[2rem] rounded-[0.5rem] bg-[#E8E2D9] border border-[#CFC6BA] p-[1rem] text-[#2E2A26] lg:flex-none lg:justify-start lg:py-[1.25rem]">
+            <a href="#" className="flex min-w-0 shrink-0 items-center text-[#2E2A26]">
               {logo}
             </a>
             {navItems.length > 0 && (
               <ul className="hidden items-center gap-[1.75rem] lg:flex">
                 {navItems.map((item, i) => (
                   <li key={`${i}-${item.href}`}>
-                    <a href={item.href} className="btn-link whitespace-nowrap pb-[0.2rem] font-normal">
+                    <a href={item.href} className="btn-link whitespace-nowrap pb-[0.2rem] font-normal text-[#2E2A26] hover:text-[#7A5C43]">
                       {item.name}
                     </a>
                   </li>
@@ -88,7 +88,7 @@ const NavbarBoxLinks = ({
               type="button"
               aria-expanded={open}
               onClick={() => setOpen(true)}
-              className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-none lg:hidden"
+              className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-none text-[#2E2A26] lg:hidden"
             >
               {menuText}
             </button>
@@ -113,20 +113,20 @@ const NavbarBoxLinks = ({
             animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
             exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
             transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
-            className="fixed inset-0 z-[70] flex flex-col bg-background text-foreground lg:hidden"
+            className="fixed inset-0 z-[70] flex flex-col bg-[#F5F3EF] text-[#2E2A26] lg:hidden"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-[var(--container)] -translate-x-1/2">
               {["0%", "25%", "50%", "75%"].map((left) => (
-                <div key={left} style={{ left }} className="absolute inset-y-0 w-px bg-border" />
+                <div key={left} style={{ left }} className="absolute inset-y-0 w-px bg-[#CFC6BA]/40" />
               ))}
-              <div className="absolute inset-y-0 right-0 w-px bg-border" />
+              <div className="absolute inset-y-0 right-0 w-px bg-[#CFC6BA]/40" />
             </div>
 
-            <div className="relative mx-auto mt-[var(--gutter)] flex w-[var(--container)] items-center justify-between gap-[1rem] rounded-[0.5rem] bg-card p-[1rem] text-card-foreground">
-              <a href="#" onClick={() => setOpen(false)} className="flex min-w-0 shrink-0 items-center">
+            <div className="relative mx-auto mt-[var(--gutter)] flex w-[var(--container)] items-center justify-between gap-[1rem] rounded-[0.5rem] bg-[#E8E2D9] border border-[#CFC6BA] p-[1rem] text-[#2E2A26]">
+              <a href="#" onClick={() => setOpen(false)} className="flex min-w-0 shrink-0 items-center text-[#2E2A26]">
                 {logo}
               </a>
-              <button type="button" onClick={() => setOpen(false)} className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-none">
+              <button type="button" onClick={() => setOpen(false)} className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-none text-[#2E2A26]">
                 {closeText}
               </button>
             </div>

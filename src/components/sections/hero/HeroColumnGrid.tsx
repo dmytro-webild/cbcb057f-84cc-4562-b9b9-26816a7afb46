@@ -61,7 +61,7 @@ const HeroColumnGrid = ({
 
   return (
     <section ref={ref} aria-label={ariaLabel || "Hero section"} data-scene className={`${live ? "relative -mb-[100svh] h-[200svh]" : "relative h-svh"} ${className}`}>
-      <div className="sticky top-0 h-svh overflow-hidden bg-deep text-white">
+      <div className="sticky top-0 h-svh overflow-hidden bg-[#2E2A26] text-white">
         <div className="absolute inset-0 overflow-hidden">
           <motion.div style={{ y: photoY }} className="absolute inset-x-0 -top-[14%] h-[128%] will-change-transform">
             <Media
@@ -73,7 +73,7 @@ const HeroColumnGrid = ({
               className="size-full object-cover"
             />
           </motion.div>
-          <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
+          <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
         </div>
 
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-[2] w-full -translate-x-1/2 lg:w-[var(--container)]">

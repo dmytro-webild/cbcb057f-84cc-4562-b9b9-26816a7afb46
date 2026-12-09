@@ -67,33 +67,33 @@ const ContactColumnWindow = ({
   const play = (inView && imgReady) || Boolean(reduce);
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? title} className={cn("relative bg-[#E8E2D9] py-[var(--section-space)] text-[#2E2A26]", className)}>
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2 lg:items-stretch">
         <div className="flex flex-col">
-          <MaskedLineReveal tag="h2" text={title} className="text-balance text-[length:var(--text-h2)] leading-[1.1]" />
+          <MaskedLineReveal tag="h2" text={title} className="text-balance text-[length:var(--text-h2)] leading-[1.1] text-[#2E2A26]" />
           <motion.form
             onSubmit={form.onSubmit}
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-            className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-x-[var(--gap)] gap-y-8 sm:grid-cols-2"
+            className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-x-[var(--gap)] gap-y-6 sm:grid-cols-2"
           >
             {form.honeypot}
             {fieldDefs.map((field) => (
               <label key={field.name} className={cn("flex min-w-0 flex-col gap-2", field.wide && "sm:col-span-2")}>
-                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{labels[field.name as "name" | "company" | "email"]}</p>
+                <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-[#2E2A26]">{labels[field.name as "name" | "company" | "email"]}</p>
                 <input
                   name={field.name}
                   type={field.type}
                   required={field.name !== "company"}
-                  className="w-full min-w-0 border-b border-input bg-transparent py-2.5 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground"
+                  className="w-full min-w-0 rounded-md border border-[#CFC6BA] bg-white px-4 py-2.5 text-[length:var(--text-body)] text-[#2E2A26] outline-none transition-colors focus:border-[#7A5C43] focus:ring-1 focus:ring-[#7A5C43]"
                 />
               </label>
             ))}
             <label className="flex min-w-0 flex-col gap-2 sm:col-span-2">
-              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{labels.message}</p>
-              <textarea name="message" rows={3} required className="w-full resize-none border-b border-input bg-transparent py-2.5 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground" />
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-[#2E2A26]">{labels.message}</p>
+              <textarea name="message" rows={3} required className="w-full resize-none rounded-md border border-[#CFC6BA] bg-white px-4 py-2.5 text-[length:var(--text-body)] text-[#2E2A26] outline-none transition-colors focus:border-[#7A5C43] focus:ring-1 focus:ring-[#7A5C43]" />
             </label>
             <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
               <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-pair group inline-flex items-center gap-[2px] rounded-full">
@@ -106,7 +106,7 @@ const ContactColumnWindow = ({
                   </svg>
                 </div>
               </button>
-              {form.sent && <p role="status" className="text-[length:var(--text-small)] text-muted-foreground">{successText}</p>}
+              {form.sent && <p role="status" className="text-[length:var(--text-small)] text-[#2E2A26] font-medium">{successText}</p>}
             </div>
           </motion.form>
         </div>

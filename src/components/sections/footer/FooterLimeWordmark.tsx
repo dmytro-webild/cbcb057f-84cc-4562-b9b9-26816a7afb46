@@ -66,17 +66,17 @@ const FooterLimeWordmark = ({
   });
 
   return (
-    <section aria-label={ariaLabel ?? "Footer"} data-tone="deep" className={cn("relative flex flex-col overflow-hidden bg-background pb-2 pt-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? "Footer"} data-tone="deep" className={cn("relative flex flex-col overflow-hidden bg-[#2E2A26] pb-2 pt-[var(--section-space)] text-[#F5F3EF]", className)}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 grid w-[var(--container)] -translate-x-1/2 grid-cols-4">
         {[0, 1, 2, 3].map((column) => (
-          <div key={column} className="border-l border-[color-mix(in_srgb,var(--deep-foreground)_8%,transparent)] last:border-r" />
+          <div key={column} className="border-l border-[#CFC6BA]/15 last:border-r" />
         ))}
       </div>
       <footer className="relative mx-auto flex w-[var(--container)] flex-col gap-[clamp(3.5rem,7.5vw,7rem)]">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-[var(--gap)]">
           <div className="flex max-w-[25rem] flex-col items-start gap-4">
             {description && (
-              <motion.p {...rise(0)} className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.2] tracking-[-0.04em]">
+              <motion.p {...rise(0)} className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.2] tracking-[-0.04em] text-[#F5F3EF]">
                 {description}
               </motion.p>
             )}
@@ -89,11 +89,11 @@ const FooterLimeWordmark = ({
           <div className="flex flex-wrap gap-x-[clamp(3rem,5.5vw,5rem)] gap-y-10">
             {columns.map((column, index) => (
               <motion.div key={column.title} {...rise(0.1 + index * 0.08)} className="flex flex-col gap-5 lg:flex-row lg:gap-16">
-                <p className="whitespace-nowrap pt-1 font-mono text-[length:var(--text-label)] uppercase leading-[1.2] before:content-['↳_']">{column.title}</p>
+                <p className="whitespace-nowrap pt-1 font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.2] text-[#E8E2D9] before:content-['↳_']">{column.title}</p>
                 <ul className="flex flex-col gap-1">
                   {column.links.map((link) => (
                     <li key={link.text}>
-                      <a href={link.href ?? "#"} className="whitespace-nowrap text-[length:var(--text-body)] leading-[1.35] tracking-[-0.03em] transition-opacity hover:opacity-70">
+                      <a href={link.href ?? "#"} className="whitespace-nowrap text-[length:var(--text-body)] leading-[1.35] tracking-[-0.03em] text-[#F5F3EF] transition-colors hover:text-[#7A5C43]">
                         {link.text}
                       </a>
                     </li>
@@ -108,9 +108,9 @@ const FooterLimeWordmark = ({
             tag="p"
             lines={[wordmark]}
             duration={kit.slow}
-            className="w-auto whitespace-nowrap text-[length:clamp(4rem,11vw,10rem)] leading-[0.95] tracking-[-0.05em] [font-family:var(--font-heading)]"
+            className="w-auto whitespace-nowrap text-[length:clamp(4rem,11vw,10rem)] leading-[0.95] tracking-[-0.05em] text-[#F5F3EF] [font-family:var(--font-heading)]"
           />
-          <motion.div {...rise(0.2)} className="flex flex-col gap-3 pb-[clamp(0.25rem,1.2vw,1rem)] font-mono text-[length:var(--text-label)] uppercase leading-[1.2] lg:flex-row lg:gap-4">
+          <motion.div {...rise(0.2)} className="flex flex-col gap-3 pb-[clamp(0.25rem,1.2vw,1rem)] font-mono text-[length:var(--text-label)] uppercase leading-[1.2] text-[#E8E2D9] lg:flex-row lg:gap-4">
             <p className="whitespace-nowrap tabular-nums">
               {city}: {time}
             </p>

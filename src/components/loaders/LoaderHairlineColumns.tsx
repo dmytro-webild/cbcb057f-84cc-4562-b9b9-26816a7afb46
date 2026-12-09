@@ -61,7 +61,7 @@ const LoaderHairlineColumns = ({ brand = "©Solvar", onComplete, liftAt = 1.25, 
           animate={{ transform: phase === "lift" ? "translateY(-101%)" : "translateY(0%)" }}
           transition={{ duration: LIFT, ease: EASE_WIPE, delay: i * LIFT_STAGGER }}
           style={{ left: i === 0 ? "0px" : edge(i, count, desktop), right: i === count - 1 ? "0px" : edge(count - 1 - i, count, desktop) }}
-          className="absolute inset-y-0 bg-deep"
+          className="absolute inset-y-0 bg-[#2E2A26]"
         />
       ))}
 
@@ -91,7 +91,7 @@ const LoaderHairlineColumns = ({ brand = "©Solvar", onComplete, liftAt = 1.25, 
             initial={{ transform: "translateY(110%)" }}
             animate={{ transform: phase === "in" ? "translateY(0%)" : "translateY(-110%)" }}
             transition={phase === "in" ? { duration: 0.8, ease: EASE_OUT, delay: 0.4 } : { duration: 0.45, ease: EASE_WIPE }}
-            className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.1] tracking-[var(--heading-tracking)] text-accent"
+            className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.1] tracking-[var(--heading-tracking)] text-[#F5F3EF]"
           >
             {brand}
           </motion.p>

@@ -41,26 +41,18 @@ const AboutIntroStatement = ({
   });
 
   return (
-    <section aria-label={ariaLabel ?? label ?? "About"} className={cn("relative z-10 flex min-h-svh flex-col bg-background pb-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? label ?? "About"} className={cn("relative z-10 flex min-h-svh flex-col bg-[#F5F3EF] pb-[var(--section-space)] text-[#2E2A26]", className)}>
       <div className="mx-auto flex w-[var(--container)] flex-col items-start gap-[clamp(1.5rem,2.4vw,2rem)] py-[var(--section-space)]">
         {label && (
-          <motion.div
-            initial={reduce ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 4 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: kit.fast, ease: wipe }}
-            className="origin-left bg-accent px-[0.5rem] py-[0.25rem] text-accent-foreground"
+            transition={{ duration: kit.fast }}
+            className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-semibold uppercase tracking-wider text-[#7A5C43]"
           >
-            <motion.p
-              initial={reduce ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: kit.fast, delay: kit.fast }}
-              className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase"
-            >
-              {label}
-            </motion.p>
-          </motion.div>
+            {label}
+          </motion.p>
         )}
         {title && (
           <MaskedLineReveal
