@@ -13,13 +13,14 @@ type Photo = { imageSrc: string; imageAlt?: string };
 
 type ContactColumnWindowProps = {
   title?: string;
+  description?: string;
   submitText?: string;
   successText?: string;
   sendingText?: string;
   errorText?: string;
   images?: Photo[];
   ariaLabel?: string;
-  labels?: { name: string; company: string; email: string; message: string };
+  labels?: { name?: string; phone?: string; position?: string; message?: string };
   className?: string;
 };
 
@@ -28,21 +29,21 @@ const defaults: Photo[] = [
   { imageSrc: "https://images.pexels.com/photos/414837/pexels-photo-414837.jpeg?auto=compress&cs=tinysrgb&w=1400", imageAlt: "Wind turbine on a green hill" },
 ];
 
-const fieldDefs = [
-  { name: "name", type: "text", wide: false },
-  { name: "company", type: "text", wide: false },
-  { name: "email", type: "email", wide: true },
-];
-
 const ContactColumnWindow = ({
-  title = "Start a project",
-  submitText = "Send message",
-  successText = "Thanks, we will be in touch soon",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
+  title = "Team & Karriere",
+  description = "Wir suchen immer neue Kolleginnen und Kollegen. Quereinsteiger sind jederzeit willkommen, und wir bilden aus.",
+  submitText = "Jetzt bewerben",
+  successText = "Vielen Dank! Wir melden uns schnellstmöglich bei Ihnen.",
+  sendingText = "Wird gesendet...",
+  errorText = "Fehler beim Senden. Bitte erneut versuchen.",
   images = defaults,
   ariaLabel,
-  labels = { name: "Name", company: "Company", email: "Email", message: "Message" },
+  labels = {
+    name: "Name",
+    phone: "Telefon (Pflicht)",
+    position: "Gewünschte Stelle",
+    message: "Nachricht",
+  },
   className,
 }: ContactColumnWindowProps) => {
   const reduce = useReducedMotion();
@@ -71,6 +72,12 @@ const ContactColumnWindow = ({
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2 lg:items-stretch">
         <div className="flex flex-col">
           <MaskedLineReveal tag="h2" text={title} className="text-balance text-[length:var(--text-h2)] leading-[1.1] text-[#2E2A26]" />
+          {description && (
+            <p className="mt-4 text-[length:var(--text-body)] leading-relaxed text-[#2E2A26]">
+              {description}
+            </p>
+          )}
+
           <motion.form
             onSubmit={form.onSubmit}
             initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -80,36 +87,103 @@ const ContactColumnWindow = ({
             className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-x-[var(--gap)] gap-y-6 sm:grid-cols-2"
           >
             {form.honeypot}
-            {fieldDefs.map((field) => (
-              <label key={field.name} className={cn("flex min-w-0 flex-col gap-2", field.wide && "sm:col-span-2")}>
-                <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-[#2E2A26]">{labels[field.name as "name" | "company" | "email"]}</p>
-                <input
-                  name={field.name}
-                  type={field.type}
-                  required={field.name !== "company"}
-                  className="w-full min-w-0 rounded-md border border-[#CFC6BA] bg-white px-4 py-2.5 text-[length:var(--text-body)] text-[#2E2A26] outline-none transition-colors focus:border-[#7A5C43] focus:ring-1 focus:ring-[#7A5C43]"
-                />
-              </label>
-            ))}
-            <label className="flex min-w-0 flex-col gap-2 sm:col-span-2">
-              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-[#2E2A26]">{labels.message}</p>
-              <textarea name="message" rows={3} required className="w-full resize-none rounded-md border border-[#CFC6BA] bg-white px-4 py-2.5 text-[length:var(--text-body)] text-[#2E2A26] outline-none transition-colors focus:border-[#7A5C43] focus:ring-1 focus:ring-[#7A5C43]" />
+
+            {/* Name */}
+            <label className="flex min-w-0 flex-col gap-2 sm:col-span-1">
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-[#2E2A26]">
+                {labels?.name ?? "Name"}
+              </p>
+              <input
+                name="name"
+                type="text"
+                required
+                className="w-full min-w-0 rounded-md border border-[#CFC6BA] bg-white px-4 py-2.5 text-[length:var(--text-body)] text-[#2E2A26] outline-none transition-colors focus:border-[#7A5C43] focus:ring-1 focus:ring-[#7A5C43]"
+              />
             </label>
-            <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-pair group inline-flex items-center gap-[2px] rounded-full">
-                <div className="btn-secondary">
-                  <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
-                </div>
-                <div className="btn-secondary size-[2.5rem] shrink-0 px-0">
-                  <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[0.875rem] group-hover:rotate-45 group-focus-visible:rotate-45" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
+
+            {/* Telefon (Pflicht) */}
+            <label className="flex min-w-0 flex-col gap-2 sm:col-span-1">
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-[#2E2A26]">
+                {labels?.phone ?? "Telefon (Pflicht)"}
+              </p>
+              <input
+                name="phone"
+                type="tel"
+                required
+                className="w-full min-w-0 rounded-md border border-[#CFC6BA] bg-white px-4 py-2.5 text-[length:var(--text-body)] text-[#2E2A26] outline-none transition-colors focus:border-[#7A5C43] focus:ring-1 focus:ring-[#7A5C43]"
+              />
+            </label>
+
+            {/* Gewünschte Stelle */}
+            <label className="flex min-w-0 flex-col gap-2 sm:col-span-2">
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-[#2E2A26]">
+                {labels?.position ?? "Gewünschte Stelle"}
+              </p>
+              <select
+                name="position"
+                required
+                className="w-full min-w-0 rounded-md border border-[#CFC6BA] bg-white px-4 py-2.5 text-[length:var(--text-body)] text-[#2E2A26] outline-none transition-colors focus:border-[#7A5C43] focus:ring-1 focus:ring-[#7A5C43]"
+              >
+                <option value="Ausbildung">Ausbildung</option>
+                <option value="Quereinstieg">Quereinstieg</option>
+                <option value="Initiativbewerbung">Initiativbewerbung</option>
+              </select>
+            </label>
+
+            {/* Nachricht */}
+            <label className="flex min-w-0 flex-col gap-2 sm:col-span-2">
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-[#2E2A26]">
+                {labels?.message ?? "Nachricht"}
+              </p>
+              <textarea
+                name="message"
+                rows={3}
+                className="w-full resize-none rounded-md border border-[#CFC6BA] bg-white px-4 py-2.5 text-[length:var(--text-body)] text-[#2E2A26] outline-none transition-colors focus:border-[#7A5C43] focus:ring-1 focus:ring-[#7A5C43]"
+              />
+            </label>
+
+            {/* Submit, Call Button & Privacy Note */}
+            <div className="flex flex-col gap-4 sm:col-span-2">
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="submit"
+                  disabled={form.sent || form.sending}
+                  aria-live="polite"
+                  className="btn-pair group inline-flex items-center gap-[2px] rounded-full"
+                >
+                  <div className="btn-secondary">
+                    <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
+                  </div>
+                  <div className="btn-secondary size-[2.5rem] shrink-0 px-0">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[0.875rem] group-hover:rotate-45 group-focus-visible:rotate-45" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
+                    </svg>
+                  </div>
+                </button>
+
+                <a
+                  href="tel:083319632757"
+                  className="btn-secondary inline-flex items-center gap-2 rounded-full"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
-                </div>
-              </button>
-              {form.sent && <p role="status" className="text-[length:var(--text-small)] text-[#2E2A26] font-medium">{successText}</p>}
+                  <span>Einfach anrufen: 08331 9632757</span>
+                </a>
+
+                {form.sent && <p role="status" className="text-[length:var(--text-small)] font-medium text-[#2E2A26]">{successText}</p>}
+              </div>
+
+              <p className="text-[length:var(--text-small)] text-[#4A4540]">
+                Ihre Angaben werden nur zur Bearbeitung Ihrer Bewerbung verwendet.{" "}
+                <a href="#contact" className="text-[#7A5C43] underline transition-colors hover:text-[#5E4532]">
+                  Mehr in der Datenschutzerklärung.
+                </a>
+              </p>
             </div>
           </motion.form>
         </div>
+
         <div ref={windowRef} className="relative h-[26rem] overflow-hidden rounded-[var(--radius-image)] lg:h-auto lg:min-h-[32rem]">
           <motion.div style={{ y: reduce ? 0 : drift }} className="absolute inset-x-0 -top-[6%] h-[112%]">
             {previous && <Media src={previous.imageSrc} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}

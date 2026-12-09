@@ -98,7 +98,8 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactColumnWindow" data-webild-section-id="ContactColumnWindow-1" data-section="contact">
         <ContactColumnWindow
-          title="Wir suchen Verstärkung"
+          title="Team & Karriere"
+          description="Wir suchen immer neue Kolleginnen und Kollegen. Quereinsteiger sind jederzeit willkommen, und wir bilden aus."
           submitText="Jetzt bewerben"
           successText="Vielen Dank! Wir melden uns schnellstmöglich bei Ihnen."
           images={[
@@ -119,9 +120,9 @@ export default function HomePage() {
           errorText="Fehler beim Senden. Bitte erneut versuchen."
           labels={{
             name: "Name",
-            company: "Telefonnummer",
-            email: "E-Mail-Adresse",
-            message: "Nachricht ([STELLEN] – Quereinsteiger willkommen)"
+            phone: "Telefon (Pflicht)",
+            position: "Gewünschte Stelle",
+            message: "Nachricht"
           }}
         />
       </div>
