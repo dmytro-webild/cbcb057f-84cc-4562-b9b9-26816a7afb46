@@ -44,8 +44,8 @@ export default function Layout() {
         <FooterLimeWordmark
           description="Ihr Fachbetrieb für Natursteine, Großformatfliesen und Terrassenbeläge in Woringen im Unterallgäu. Professionelle Beratung und saubere Verlegung."
           primaryButton={{
-            text: "Jetzt anrufen: 08331 9632757",
-            href: "tel:08331 9632757"
+            text: "Jetzt anrufen",
+            href: "tel:+4983319632757"
           }}
           columns={[
             {
@@ -56,7 +56,7 @@ export default function Layout() {
                   href: "#hero"
                 },
                 {
-                  text: "Leistungen",
+                  text: "Natursteine",
                   href: "#services"
                 },
                 {
@@ -64,12 +64,20 @@ export default function Layout() {
                   href: "#about"
                 },
                 {
+                  text: "Terrassenbeläge",
+                  href: "#services"
+                },
+                {
+                  text: "Fliesen",
+                  href: "#services"
+                },
+                {
                   text: "Team & Karriere",
                   href: "#contact"
                 },
                 {
-                  text: "Kundenstimmen",
-                  href: "#testimonial"
+                  text: "Kontakt",
+                  href: "#contact"
                 }
               ]
             },
@@ -82,11 +90,11 @@ export default function Layout() {
                 },
                 {
                   text: "Telefon: 08331 9632757",
-                  href: "tel:08331 9632757"
+                  href: "tel:+4983319632757"
                 },
                 {
                   text: "Mobil: 0177 3290427",
-                  href: "tel:08331 9632757"
+                  href: "tel:01773290427"
                 },
                 {
                   text: "info@natursteine-knauer.de",
@@ -103,18 +111,15 @@ export default function Layout() {
               links: [
                 {
                   text: "Impressum",
-                  href: "#contact"
+                  href: "/impressum"
                 },
                 {
                   text: "Datenschutz",
-                  href: "#contact"
+                  href: "/datenschutz"
                 }
               ]
             }
           ]}
-          wordmark="Knauer"
-          city="Woringen"
-          timeZone="Europe/Berlin"
           copyright="© 2026 Knauer Natursteine und Fliesen"
         />
       </footer>
