@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
+import { Link } from "react-router-dom";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -21,23 +22,23 @@ const defaultColumns: FooterColumn[] = [
   {
     title: "Navigation",
     links: [
-      { text: "Startseite", href: "#hero" },
-      { text: "Natursteine", href: "#services" },
-      { text: "Großformatfliesen", href: "#about" },
-      { text: "Terrassenbeläge", href: "#services" },
-      { text: "Fliesen", href: "#services" },
-      { text: "Team & Karriere", href: "#contact" },
-      { text: "Kontakt", href: "#contact" },
+      { text: "Startseite", href: "/#hero" },
+      { text: "Natursteine", href: "/#services" },
+      { text: "Großformatfliesen", href: "/#about" },
+      { text: "Terrassenbeläge", href: "/#services" },
+      { text: "Fliesen", href: "/#services" },
+      { text: "Team & Karriere", href: "/#contact" },
+      { text: "Kontakt", href: "/#contact" },
     ],
   },
   {
     title: "Kontakt",
     links: [
-      { text: "Zeller Straße 43a, 87789 Woringen", href: "#contact" },
+      { text: "Zeller Straße 43a, 87789 Woringen", href: "/#contact" },
       { text: "Telefon: 08331 9632757", href: "tel:+4983319632757" },
       { text: "Mobil: 0177 3290427", href: "tel:01773290427" },
       { text: "info@natursteine-knauer.de", href: "mailto:info@natursteine-knauer.de" },
-      { text: "Bürozeiten: Mo–Do 8:30–12:30 Uhr", href: "#contact" },
+      { text: "Bürozeiten: Mo–Do 8:30–12:30 Uhr", href: "/#contact" },
     ],
   },
   {
@@ -109,16 +110,28 @@ const FooterLimeWordmark = ({
                 {column.title}
               </p>
               <ul className="flex flex-col gap-2">
-                {column.links.map((link) => (
-                  <li key={link.text}>
-                    <a
-                      href={link.href ?? "#"}
-                      className="text-[length:var(--text-small)] leading-normal text-[#F5F3EF]/90 transition-colors hover:text-[#7A5C43]"
-                    >
-                      {link.text}
-                    </a>
-                  </li>
-                ))}
+                {column.links.map((link) => {
+                  const isInternal = link.href?.startsWith("/") && !link.href?.startsWith("/#");
+                  return (
+                    <li key={link.text}>
+                      {isInternal ? (
+                        <Link
+                          to={link.href!}
+                          className="text-[length:var(--text-small)] leading-normal text-[#F5F3EF]/90 transition-colors hover:text-[#7A5C43]"
+                        >
+                          {link.text}
+                        </Link>
+                      ) : (
+                        <a
+                          href={link.href ?? "#"}
+                          className="text-[length:var(--text-small)] leading-normal text-[#F5F3EF]/90 transition-colors hover:text-[#7A5C43]"
+                        >
+                          {link.text}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </motion.div>
           ))}

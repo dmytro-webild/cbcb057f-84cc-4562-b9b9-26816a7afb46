@@ -11,28 +11,28 @@ export default function Layout() {
           navItems={[
             {
               name: "Natursteine",
-              href: "#services"
+              href: "/#services"
             },
             {
               name: "Großformatfliesen",
-              href: "#about"
+              href: "/#about"
             },
             {
               name: "Terrassen & Fliesen",
-              href: "#services"
+              href: "/#services"
             },
             {
               name: "Karriere",
-              href: "#contact"
+              href: "/#contact"
             },
             {
               name: "Bewertungen",
-              href: "#testimonial"
+              href: "/#testimonial"
             }
           ]}
           primaryButton={{
             text: "Projekt anfragen",
-            href: "#contact"
+            href: "/#contact"
           }}
           introDelay={1.7}
         />
@@ -53,31 +53,31 @@ export default function Layout() {
               links: [
                 {
                   text: "Startseite",
-                  href: "#hero"
+                  href: "/#hero"
                 },
                 {
                   text: "Natursteine",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Großformatfliesen",
-                  href: "#about"
+                  href: "/#about"
                 },
                 {
                   text: "Terrassenbeläge",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Fliesen",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Team & Karriere",
-                  href: "#contact"
+                  href: "/#contact"
                 },
                 {
                   text: "Kontakt",
-                  href: "#contact"
+                  href: "/#contact"
                 }
               ]
             },
@@ -86,7 +86,7 @@ export default function Layout() {
               links: [
                 {
                   text: "Zeller Straße 43a, 87789 Woringen",
-                  href: "#contact"
+                  href: "/#contact"
                 },
                 {
                   text: "Telefon: 08331 9632757",
@@ -102,7 +102,7 @@ export default function Layout() {
                 },
                 {
                   text: "Bürozeiten: Mo–Do 8:30–12:30 Uhr",
-                  href: "#contact"
+                  href: "/#contact"
                 }
               ]
             },

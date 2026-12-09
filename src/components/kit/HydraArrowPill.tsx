@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 type HydraArrowPillProps = {
   text: string;
   href?: string;
@@ -7,8 +9,10 @@ type HydraArrowPillProps = {
 
 const HydraArrowPill = ({ text, href = "#", tone = "lime", className = "" }: HydraArrowPillProps) => {
   const button = tone === "lime" ? "btn-primary" : "btn-secondary";
-  return (
-    <a href={href} className={`btn-pair group inline-flex items-center gap-[2px] rounded-full ${className}`}>
+  const isInternal = href.startsWith("/") && !href.startsWith("/#");
+
+  const content = (
+    <>
       <div className={button}>
         <p className="btn-label">{text}</p>
       </div>
@@ -17,6 +21,20 @@ const HydraArrowPill = ({ text, href = "#", tone = "lime", className = "" }: Hyd
           <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
         </svg>
       </div>
+    </>
+  );
+
+  if (isInternal) {
+    return (
+      <Link to={href} className={`btn-pair group inline-flex items-center gap-[2px] rounded-full ${className}`}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a href={href} className={`btn-pair group inline-flex items-center gap-[2px] rounded-full ${className}`}>
+      {content}
     </a>
   );
 };
