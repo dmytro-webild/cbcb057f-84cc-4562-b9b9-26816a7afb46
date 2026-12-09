@@ -128,47 +128,7 @@ export default function HomePage() {
       </div>
 
       <div id="testimonial" data-webild-section="TestimonialDeepCoverflow" data-webild-section-id="TestimonialDeepCoverflow-1" data-section="testimonial">
-        <TestimonialDeepCoverflow
-          title="4,6 von 5 Sternen bei Google"
-          description="Wir danken unseren Kunden im Unterallgäu für das Vertrauen."
-          items={[
-            {
-              name: "Armin U.",
-              role: "Google-Bewertung",
-              quote: "Sehr kompetente, freundliche Beratung! Das Eingangs-Podest wurde sauber und schnell verlegt. Nur zu empfehlen!",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-young-man-gesturing-isolated_176474-43943.jpg",
-              imageAlt: "Close up on young man gesturing isolated"
-            },
-            {
-              name: "Bettina F.",
-              role: "Google-Bewertung",
-              quote: "Freundlich, unkompliziert, kompetente Beratung und saubere Arbeit. Wir sind mit dem Eingangs-Podest sehr zufrieden.",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-tuxedo-with-bouquet-smiling_1153-2587.jpg",
-              imageAlt: "Man in tuxedo with bouquet smiling"
-            },
-            {
-              name: "Silvio S.",
-              role: "Google-Bewertung",
-              quote: "Perfekte Beratung und tolle Umsetzung, kann ich nur empfehlen.",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-portrait-smiling-handsome-european-man-with-his-dog-cafe-guy-pets-his-golden-retriever-while-working-outdoors-coffee-shop_1258-314316.jpg",
-              imageAlt: "Close up portrait of smiling handsome european man with his dog in a cafe Guy pets his golden retriever while working outdoors in coffee shop"
-            },
-            {
-              name: "Jan Hoffmann",
-              role: "Google-Bewertung",
-              quote: "Sehr gute Arbeit und ein ausgesprochen freundlicher Kontakt.",
-              imageSrc: "https://img.b2bpic.net/free-photo/happy-young-businessman-walking-near-business-center_171337-19784.jpg",
-              imageAlt: "young businessman walking"
-            },
-            {
-              name: "Miriam Fischer",
-              role: "Google-Bewertung",
-              quote: "Gute Arbeit und verlässliche Abwicklung, absolut zu empfehlen.",
-              imageSrc: "https://img.b2bpic.net/free-photo/blond-woman-using-tablet-wall_23-2148095799.jpg",
-              imageAlt: "Blond woman using tablet at wall"
-            }
-          ]}
-        />
+        <TestimonialDeepCoverflow />
       </div>
     </>
   );
