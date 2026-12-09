@@ -10,36 +10,37 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #b87352;
-  --primary-cta-text: #1d1b17;
-  --secondary-cta: #e6e0d5;
-  --secondary-cta-text: #1c1917;
-  --background-accent: #ffffdf;
+  --primary-cta: #7A5C43;
+  --primary-cta-text: #FFFFFF;
+  --secondary-cta: #7A5C43;
+  --secondary-cta-text: #FFFFFF;
+  --background-accent: #7A5C43;
 
-  --background: #f5f2eb;
-  --foreground: #1c1917;
-  --card: #e6e0d5;
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  --primary: var(--primary-cta);
-  --primary-foreground: var(--primary-cta-text);
-  --secondary: var(--secondary-cta);
-  --secondary-foreground: var(--secondary-cta-text);
-  --muted: #e6e0d5;
-  --muted-foreground: #67625f;
-  --accent: var(--background-accent);
-  --accent-foreground: #1c1815;
-  --deep: #fffffb;
-  --deep-foreground: #874322;
+  --background: #F5F3EF;
+  --foreground: #2E2A26;
+  --card: #E8E2D9;
+  --card-foreground: #2E2A26;
+  --popover: #F5F3EF;
+  --popover-foreground: #2E2A26;
+  --primary: #7A5C43;
+  --primary-foreground: #FFFFFF;
+  --secondary: #7A5C43;
+  --secondary-foreground: #FFFFFF;
+  --muted: #E8E2D9;
+  --muted-foreground: #4A4540;
+  --accent: #7A5C43;
+  --accent-foreground: #FFFFFF;
+  --accent-hover: #5E4532;
+  --deep: #2E2A26;
+  --deep-foreground: #F5F3EF;
   --destructive: #e5484d;
-  --destructive-foreground: #161616;
-  --border: #dfdcd5;
-  --input: #cfccc6;
-  --ring: var(--primary-cta);
-  --tint-1: #fffffb;
-  --tint-2: #ffe9dc;
-  --tint-3: #f4f1ea;
+  --destructive-foreground: #ffffff;
+  --border: #CFC6BA;
+  --input: #CFC6BA;
+  --ring: #7A5C43;
+  --tint-1: #F5F3EF;
+  --tint-2: #E8E2D9;
+  --tint-3: #E8E2D9;
 
   --font-heading: "Fraunces", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Source Serif 4", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -151,17 +152,19 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 2.5rem;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 1.25rem;
     border-radius: var(--radius-button);
     font-family: var(--font-body);
     font-size: var(--text-small);
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.01em;
     text-align: center;
     text-transform: none;
     white-space: nowrap;
     cursor: pointer;
+    background-color: #7A5C43;
+    color: #FFFFFF;
     transition:
       color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1),
       background-color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1);
@@ -176,7 +179,7 @@
     width: calc(100% + 2px);
     height: calc(100% + 2px);
     z-index: -1;
-    background: var(--deep);
+    background: #5E4532;
     clip-path: inset(100% 0 0 0);
     transition: clip-path var(--dur-base) var(--ease-out);
   }
@@ -185,10 +188,8 @@
   .btn-secondary:hover,
   .btn-primary:focus-visible,
   .btn-secondary:focus-visible {
-    background-color: transparent;
-    transition:
-      color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1),
-      background-color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1) 0.2s;
+    background-color: #5E4532;
+    color: #FFFFFF;
   }
 
   .btn-primary:hover::before,
@@ -199,71 +200,36 @@
   }
 
   .btn-pair > .btn-primary,
-  .btn-pair > .btn-secondary,
+  .btn-pair > .btn-secondary {
+    background-color: #7A5C43;
+    color: #FFFFFF;
+  }
+
   .btn-pair:hover > .btn-primary,
   .btn-pair:hover > .btn-secondary,
   .btn-pair:focus-visible > .btn-primary,
   .btn-pair:focus-visible > .btn-secondary {
-    transition: color var(--dur-base) var(--ease-out);
-  }
-
-  .btn-pair > .btn-primary::before,
-  .btn-pair > .btn-secondary::before {
-    transition: clip-path var(--dur-base) var(--ease-out);
-  }
-
-  .btn-pair > .btn-primary > svg,
-  .btn-pair > .btn-secondary > svg {
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
-  .btn-pair:hover > .btn-primary::before,
-  .btn-pair:hover > .btn-secondary::before,
-  .btn-pair:focus-visible > .btn-primary::before,
-  .btn-pair:focus-visible > .btn-secondary::before {
-    clip-path: inset(0 0 0 0);
+    background-color: #5E4532;
+    color: #FFFFFF;
   }
 
   .btn-pair:hover > .btn-primary,
   .btn-pair:focus-visible > .btn-primary {
-    background-color: var(--accent);
-    color: var(--accent);
+    background-color: #5E4532;
+    color: #FFFFFF;
   }
 
   .btn-pair:hover > .btn-secondary,
   .btn-pair:focus-visible > .btn-secondary {
-    background-color: var(--deep);
-    color: var(--deep);
+    background-color: #5E4532;
+    color: #FFFFFF;
   }
 
   .btn-label {
     position: relative;
     display: inline-block;
     margin: 0;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: var(--accent-foreground);
-  }
-
-  .btn-primary:hover,
-  .btn-primary:focus-visible {
-    color: var(--accent);
-  }
-
-  .btn-secondary {
-    background: var(--deep);
-    color: var(--accent);
-  }
-
-  .btn-secondary::before {
-    background: var(--accent);
-  }
-
-  .btn-secondary:hover,
-  .btn-secondary:focus-visible {
-    color: var(--deep);
+    color: #FFFFFF;
   }
 
   .btn-link {
@@ -277,33 +243,34 @@
     letter-spacing: var(--label-tracking);
     text-transform: var(--label-case);
     color: var(--foreground);
-    background-image: linear-gradient(currentColor, currentColor);
+    background-image: linear-gradient(#7A5C43, #7A5C43);
     background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
     padding-bottom: 0.3rem;
-    transition: background-size var(--dur-base) var(--ease-out);
+    transition: background-size var(--dur-base) var(--ease-out), color var(--dur-fast) ease;
   }
 
   .btn-link:hover {
     background-size: 100% 1px;
+    color: #7A5C43;
   }
 
   [data-button="solid"] .btn-primary {
-    background: var(--primary);
-    color: var(--primary-foreground);
+    background: #7A5C43;
+    color: #FFFFFF;
   }
 
   [data-button="solid"] .btn-primary::before,
   [data-button="solid"] .btn-secondary::before {
-    background: var(--accent);
+    background: #5E4532;
   }
 
   [data-button="solid"] .btn-primary:hover,
   [data-button="solid"] .btn-secondary:hover,
   [data-button="solid"] .btn-primary:focus-visible,
   [data-button="solid"] .btn-secondary:focus-visible {
-    color: var(--accent-foreground);
+    color: #FFFFFF;
   }
 
   [data-button="pill"] .btn-primary,
@@ -320,7 +287,7 @@
 
   [data-card="outline"] .kit-card {
     background: transparent;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 15%, transparent);
+    box-shadow: inset 0 0 0 1px #CFC6BA;
   }
 
   [data-card="deep"] .kit-card {
@@ -361,25 +328,36 @@
 }
 
 [data-tone="deep"] {
-  --background: var(--deep);
-  --foreground: var(--deep-foreground);
-  --card: var(--tint-1);
-  --card-foreground: var(--deep-foreground);
-  --primary: var(--deep-foreground);
-  --primary-foreground: var(--deep);
-  --secondary: #e6e0d5;
-  --secondary-foreground: var(--deep-foreground);
-  --muted: #e6e0d5;
-  --muted-foreground: #67625f;
-  --border: #dfdcd5;
-  --input: #cfccc6;
-  --ring: var(--deep-foreground);
+  --background: #2E2A26;
+  --foreground: #F5F3EF;
+  --card: #2E2A26;
+  --card-foreground: #F5F3EF;
+  --primary: #7A5C43;
+  --primary-foreground: #FFFFFF;
+  --secondary: #7A5C43;
+  --secondary-foreground: #FFFFFF;
+  --muted: #3D3833;
+  --muted-foreground: #E8E2D9;
+  --border: #4A443E;
+  --input: #CFC6BA;
+  --ring: #7A5C43;
   background-color: var(--background);
   color: var(--foreground);
 }
 
 [data-section][data-tone="deep"] > * {
   background-color: var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-primary::before,
+  .btn-secondary::before,
+  .btn-link,
+  .kit-card {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -100,13 +100,13 @@ const FlipCard = ({ item, index, linkText, reduce }: FlipCardProps) => {
             onClick={openCard}
             onKeyDown={onFrontKey}
             className={cn(
-              "kit-card group absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-[clamp(1.25rem,2vw,2rem)] overflow-hidden p-[1rem] text-center outline-none backface-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              "kit-card group absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-[clamp(1.25rem,2vw,2rem)] overflow-hidden bg-[#F5F3EF] border border-[#CFC6BA] p-[1rem] text-center text-[#2E2A26] outline-none backface-hidden focus-visible:ring-2 focus-visible:ring-[#7A5C43] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               flipped && "pointer-events-none",
               reduce && "transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)]",
               reduce && flipped && "opacity-0"
             )}
           >
-            <div aria-hidden="true" className="absolute right-[1rem] top-[1rem] grid size-[2.25rem] place-items-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_12%,transparent)] text-foreground transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] group-focus-visible:bg-accent group-focus-visible:text-accent-foreground lg:group-hover:bg-accent lg:group-hover:text-accent-foreground">
+            <div aria-hidden="true" className="absolute right-[1rem] top-[1rem] grid size-[2.25rem] place-items-center rounded-full bg-[#7A5C43] text-white transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] group-focus-visible:bg-[#5E4532] lg:group-hover:bg-[#5E4532]">
               <svg viewBox="0 0 16 16" className="size-[1rem]" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
                 <path d="M8 2.5v11M2.5 8h11" />
               </svg>
@@ -141,7 +141,7 @@ const FlipCard = ({ item, index, linkText, reduce }: FlipCardProps) => {
             inert={!flipped}
             onKeyDown={onBackKey}
             className={cn(
-              "absolute inset-0 flex flex-col justify-between gap-[1.25rem] overflow-hidden rounded-[var(--radius-card)] bg-deep p-[1.25rem] pt-[4rem] text-accent backface-hidden lg:p-[1.5rem] lg:pt-[4rem]",
+              "absolute inset-0 flex flex-col justify-between gap-[1.25rem] overflow-hidden rounded-[var(--radius-card)] bg-[#2E2A26] p-[1.25rem] pt-[4rem] text-[#F5F3EF] backface-hidden lg:p-[1.5rem] lg:pt-[4rem]",
               !flipped && "pointer-events-none",
               reduce ? cn("transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)]", flipped ? "opacity-100" : "opacity-0") : "rotate-y-180"
             )}
@@ -151,21 +151,21 @@ const FlipCard = ({ item, index, linkText, reduce }: FlipCardProps) => {
               type="button"
               aria-label="Close details"
               onClick={closeCard}
-              className="absolute right-[1rem] top-[1rem] grid size-[2.25rem] cursor-pointer place-items-center rounded-full bg-accent text-accent-foreground outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-deep"
+              className="absolute right-[1rem] top-[1rem] grid size-[2.25rem] cursor-pointer place-items-center rounded-full bg-[#7A5C43] text-white outline-none transition-colors hover:bg-[#5E4532] focus-visible:ring-2 focus-visible:ring-[#7A5C43]"
             >
               <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[1rem] rotate-45" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
                 <path d="M8 2.5v11M2.5 8h11" />
               </svg>
             </button>
             <div className="flex flex-col gap-[0.75rem]">
-              <p className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.2] tracking-[-0.04em] [overflow-wrap:anywhere]">{item.title}</p>
-              {item.description && <p className="text-balance text-[length:var(--text-small)] leading-[1.4] text-[color-mix(in_srgb,var(--accent)_72%,var(--deep))]">{item.description}</p>}
+              <p className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.2] tracking-[-0.04em] text-[#F5F3EF] [overflow-wrap:anywhere]">{item.title}</p>
+              {item.description && <p className="text-balance text-[length:var(--text-small)] leading-[1.4] text-[#E8E2D9]">{item.description}</p>}
             </div>
             {item.facts && item.facts.length > 0 && (
-              <ul className="flex flex-col border-t border-[color-mix(in_srgb,var(--accent)_22%,transparent)]">
+              <ul className="flex flex-col border-t border-[#CFC6BA]/30">
                 {item.facts.map((fact, factIndex) => (
-                  <li key={factIndex} className="border-b border-[color-mix(in_srgb,var(--accent)_22%,transparent)] py-[0.5rem]">
-                    <p className="text-[length:var(--text-small)] leading-[1.35]">{fact}</p>
+                  <li key={factIndex} className="border-b border-[#CFC6BA]/30 py-[0.5rem]">
+                    <p className="text-[length:var(--text-small)] leading-[1.35] text-[#F5F3EF]">{fact}</p>
                   </li>
                 ))}
               </ul>
@@ -183,29 +183,21 @@ const ServicesIndustryTiles = ({ label, title = "Industries we serve", descripti
   const kit = useKitMotion();
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "Industries"} className={cn("relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? title ?? "Industries"} className={cn("relative overflow-x-clip bg-[#E8E2D9] py-[var(--section-space)] text-[#2E2A26]", className)}>
       <div className="mx-auto w-[var(--container)]">
         {(label || title || description) && (
           <div className="flex flex-col items-start gap-[clamp(1rem,1.6vw,1.5rem)] lg:flex-row lg:items-end lg:justify-between">
             <div className="flex w-full min-w-0 flex-col items-start gap-[clamp(1rem,1.6vw,1.5rem)]">
               {label && (
-                <motion.div
-                  initial={reduce ? false : { scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
+                <motion.p
+                  initial={reduce ? false : { opacity: 0, y: 4 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: kit.fast, ease: kit.easeInOut }}
-                  className="origin-left bg-accent px-[0.5rem] py-[0.25rem] text-accent-foreground"
+                  transition={{ duration: kit.fast }}
+                  className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-semibold uppercase tracking-wider text-[#7A5C43]"
                 >
-                  <motion.p
-                    initial={reduce ? false : { opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: kit.fast, delay: kit.fast }}
-                    className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase"
-                  >
-                    {label}
-                  </motion.p>
-                </motion.div>
+                  {label}
+                </motion.p>
               )}
               {title && (
                 <MaskedLineReveal
