@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -178,9 +179,9 @@ const ContactColumnWindow = ({
             {/* Privacy note */}
             <p className="text-[length:var(--text-small)] leading-relaxed text-[#2E2A26]/80">
               Ihre Angaben werden nur zur Bearbeitung Ihrer Bewerbung verwendet.{" "}
-              <a href="/datenschutz" className="text-[#7A5C43] underline transition-colors hover:text-[#5E4532]">
+              <Link to="/datenschutz" className="text-[#7A5C43] underline transition-colors hover:text-[#5E4532]">
                 Mehr in der Datenschutzerklärung.
-              </a>
+              </Link>
             </p>
           </motion.form>
         </div>
