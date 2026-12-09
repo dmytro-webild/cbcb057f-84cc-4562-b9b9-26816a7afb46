@@ -120,7 +120,7 @@ export default function HomePage() {
           errorText="Fehler beim Senden. Bitte erneut versuchen."
           labels={{
             name: "Name",
-            phone: "Telefon (Pflicht)",
+            phone: "Telefon",
             position: "Gewünschte Stelle",
             message: "Nachricht"
           }}

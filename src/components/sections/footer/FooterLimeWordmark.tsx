@@ -1,9 +1,6 @@
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import HydraArrowPill from "@/components/kit/HydraArrowPill";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -15,48 +12,53 @@ type FooterLimeWordmarkProps = {
   description?: string;
   primaryButton?: { text: string; href?: string };
   columns?: FooterColumn[];
-  wordmark?: string;
-  city?: string;
-  timeZone?: string;
   copyright?: string;
   ariaLabel?: string;
   className?: string;
 };
 
 const defaultColumns: FooterColumn[] = [
-  { title: "Pages", links: [{ text: "Home" }, { text: "Projects" }, { text: "About" }, { text: "Contact" }] },
-  { title: "Social", links: [{ text: "Instagram" }, { text: "LinkedIn" }] },
+  {
+    title: "Navigation",
+    links: [
+      { text: "Startseite", href: "#hero" },
+      { text: "Natursteine", href: "#services" },
+      { text: "Großformatfliesen", href: "#about" },
+      { text: "Terrassenbeläge", href: "#services" },
+      { text: "Fliesen", href: "#services" },
+      { text: "Team & Karriere", href: "#contact" },
+      { text: "Kontakt", href: "#contact" },
+    ],
+  },
+  {
+    title: "Kontakt",
+    links: [
+      { text: "Zeller Straße 43a, 87789 Woringen", href: "#contact" },
+      { text: "Telefon: 08331 9632757", href: "tel:+4983319632757" },
+      { text: "Mobil: 0177 3290427", href: "tel:01773290427" },
+      { text: "info@natursteine-knauer.de", href: "mailto:info@natursteine-knauer.de" },
+      { text: "Bürozeiten: Mo–Do 8:30–12:30 Uhr", href: "#contact" },
+    ],
+  },
+  {
+    title: "Rechtliches",
+    links: [
+      { text: "Impressum", href: "/impressum" },
+      { text: "Datenschutz", href: "/datenschutz" },
+    ],
+  },
 ];
 
-const formatTime = (timeZone: string) => {
-  try {
-    return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone }).format(new Date());
-  } catch {
-    return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
-  }
-};
-
 const FooterLimeWordmark = ({
-  description = "Start your project today. Tell us about your site and let's work together to reach your goals.",
-  primaryButton = { text: "Start a project", href: "#contact" },
+  description = "Ihr Fachbetrieb für Natursteine, Großformatfliesen und Terrassenbeläge in Woringen im Unterallgäu. Professionelle Beratung und saubere Verlegung.",
+  primaryButton = { text: "Jetzt anrufen", href: "tel:+4983319632757" },
   columns = defaultColumns,
-  wordmark = "©Studio",
-  city = "Amsterdam",
-  timeZone = "Europe/Amsterdam",
-  copyright = "©2026 All rights reserved",
+  copyright = "© 2026 Knauer Natursteine und Fliesen",
   ariaLabel,
   className,
 }: FooterLimeWordmarkProps) => {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const tick = () => setTime(formatTime(timeZone));
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, [timeZone]);
 
   const rise = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 16 },
@@ -66,57 +68,69 @@ const FooterLimeWordmark = ({
   });
 
   return (
-    <section aria-label={ariaLabel ?? "Footer"} data-tone="deep" className={cn("relative flex flex-col overflow-hidden bg-[#2E2A26] pb-2 pt-[var(--section-space)] text-[#F5F3EF]", className)}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 grid w-[var(--container)] -translate-x-1/2 grid-cols-4">
-        {[0, 1, 2, 3].map((column) => (
-          <div key={column} className="border-l border-[#CFC6BA]/15 last:border-r" />
-        ))}
-      </div>
-      <footer className="relative mx-auto flex w-[var(--container)] flex-col gap-[clamp(3.5rem,7.5vw,7rem)]">
-        <div className="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-[var(--gap)]">
-          <div className="flex max-w-[25rem] flex-col items-start gap-4">
+    <section
+      aria-label={ariaLabel ?? "Footer"}
+      data-tone="deep"
+      className={cn("relative flex flex-col bg-[#2E2A26] py-10 lg:py-12 text-[#F5F3EF]", className)}
+    >
+      <footer className="relative mx-auto flex w-[var(--container)] flex-col gap-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Spalte 1: Kurztext und Button "Jetzt anrufen" */}
+          <motion.div {...rise(0)} className="flex flex-col items-start gap-4">
+            <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-[#E8E2D9]">
+              Über uns
+            </p>
             {description && (
-              <motion.p {...rise(0)} className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.2] tracking-[-0.04em] text-[#F5F3EF]">
+              <p className="text-[length:var(--text-small)] leading-relaxed text-[#F5F3EF]/90">
                 {description}
-              </motion.p>
+              </p>
             )}
             {primaryButton && (
-              <motion.div {...rise(0.1)}>
-                <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
-              </motion.div>
+              <a
+                href={primaryButton.href ?? "tel:+4983319632757"}
+                className="btn-pair group inline-flex items-center gap-[2px] rounded-full mt-1"
+              >
+                <div className="btn-secondary">
+                  <span className="btn-label">{primaryButton.text}</span>
+                </div>
+                <div className="btn-secondary size-[2.5rem] shrink-0 px-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+              </a>
             )}
-          </div>
-          <div className="flex flex-wrap gap-x-[clamp(3rem,5.5vw,5rem)] gap-y-10">
-            {columns.map((column, index) => (
-              <motion.div key={column.title} {...rise(0.1 + index * 0.08)} className="flex flex-col gap-5 lg:flex-row lg:gap-16">
-                <p className="whitespace-nowrap pt-1 font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.2] text-[#E8E2D9] before:content-['↳_']">{column.title}</p>
-                <ul className="flex flex-col gap-1">
-                  {column.links.map((link) => (
-                    <li key={link.text}>
-                      <a href={link.href ?? "#"} className="whitespace-nowrap text-[length:var(--text-body)] leading-[1.35] tracking-[-0.03em] text-[#F5F3EF] transition-colors hover:text-[#7A5C43]">
-                        {link.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <MaskedLineReveal
-            tag="p"
-            lines={[wordmark]}
-            duration={kit.slow}
-            className="w-auto whitespace-nowrap text-[length:clamp(4rem,11vw,10rem)] leading-[0.95] tracking-[-0.05em] text-[#F5F3EF] [font-family:var(--font-heading)]"
-          />
-          <motion.div {...rise(0.2)} className="flex flex-col gap-3 pb-[clamp(0.25rem,1.2vw,1rem)] font-mono text-[length:var(--text-label)] uppercase leading-[1.2] text-[#E8E2D9] lg:flex-row lg:gap-4">
-            <p className="whitespace-nowrap tabular-nums">
-              {city}: {time}
-            </p>
-            <p className="whitespace-nowrap">{copyright}</p>
           </motion.div>
+
+          {/* Spalten 2-4: Navigation, Kontakt, Rechtliches */}
+          {columns.map((column, index) => (
+            <motion.div key={column.title} {...rise(0.08 * (index + 1))} className="flex flex-col gap-4">
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-[#E8E2D9]">
+                {column.title}
+              </p>
+              <ul className="flex flex-col gap-2">
+                {column.links.map((link) => (
+                  <li key={link.text}>
+                    <a
+                      href={link.href ?? "#"}
+                      className="text-[length:var(--text-small)] leading-normal text-[#F5F3EF]/90 transition-colors hover:text-[#7A5C43]"
+                    >
+                      {link.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
         </div>
+
+        {/* Bottom copyright line */}
+        <motion.div
+          {...rise(0.3)}
+          className="border-t border-[#4A443E] pt-6 mt-2 text-center text-[length:var(--text-small)] text-[#E8E2D9]"
+        >
+          <p>{copyright}</p>
+        </motion.div>
       </footer>
     </section>
   );
